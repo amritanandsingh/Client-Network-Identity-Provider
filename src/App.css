@@ -1,38 +1,200 @@
+/* Root */
 .App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
   min-height: 100vh;
+  background: #0f172a; /* slate-900 */
+  color: #e2e8f0;      /* slate-200 */
+  padding: 32px 16px;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  align-items: flex-start;
+}
+
+/* Layout */
+.dx-container {
+  width: 100%;
+  max-width: 900px;
+}
+
+.dx-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  letter-spacing: 0.2px;
+}
+
+.dx-card {
+  background: #111827; /* gray-900 */
+  border: 1px solid #1f2937; /* gray-800 */
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.35);
+}
+
+/* Rows / inputs */
+.dx-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.dx-label {
+  font-size: 0.95rem;
+  color: #a5b4fc; /* indigo-300 */
+}
+
+.dx-input,
+.dx-select {
+  background: #0b1220;
+  color: #e2e8f0;
+  border: 1px solid #263248;
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+}
+
+.dx-input:focus,
+.dx-select:focus {
+  border-color: #6366f1; /* indigo-500 */
+  box-shadow: 0 0 0 3px rgba(99,102,241,.2);
+}
+
+/* Advanced */
+.dx-advanced {
+  margin: 8px 0 6px 0;
+  background: #0b1220;
+  border: 1px dashed #263248;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.dx-advanced > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #93c5fd;
+  margin: 6px 0;
+}
+
+.dx-url-preview {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  background: #0a0f1a;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #1f2937;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.dx-hint {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+/* Actions */
+.dx-actions {
+  display: flex;
+  gap: 10px;
+  margin: 14px 0 6px 0;
+}
+
+.dx-btn {
+  background: #4f46e5; /* indigo-600 */
   color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
 }
 
-.App-link {
-  color: #61dafb;
+.dx-btn:hover { filter: brightness(1.05); }
+.dx-btn:disabled { opacity: .65; cursor: not-allowed; }
+
+.dx-btn.ghost {
+  background: transparent;
+  color: #cbd5e1;
+  border: 1px solid #334155;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.dx-btn.sm {
+  padding: 6px 10px;
+  font-size: 0.9rem;
+}
+
+/* Status & error */
+.dx-status {
+  margin-top: 10px;
+  display: inline-flex;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  align-items: center;
+  border: 1px solid #1f2937;
+}
+.dx-status.ok { background: rgba(34,197,94,.1); color: #86efac; }     /* green */
+.dx-status.bad { background: rgba(239,68,68,.08); color: #fca5a5; }   /* red */
+
+.dx-error {
+  margin-top: 10px;
+  background: rgba(239,68,68,.12);
+  color: #fecaca;
+  border: 1px solid rgba(239,68,68,.3);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+/* Output */
+.dx-output {
+  margin-top: 14px;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0b1220;
+}
+
+.dx-output-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid #1f2937;
+}
+
+.dx-output-title {
+  font-weight: 700;
+  color: #c7d2fe; /* indigo-200 */
+}
+
+.dx-output-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.dx-json {
+  margin: 0;
+  padding: 14px;
+  max-height: 500px;
+  overflow: auto;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  background: #0a0f1a;
+  color: #e5e7eb; /* slate-200 */
+  border-top: 1px solid #1f2937;
+  white-space: pre;
+}
+
+/* JSON token colors */
+.json-key { color: #93c5fd; }     /* sky-300 */
+.json-string { color: #86efac; }  /* green-300 */
+.json-number { color: #fcd34d; }  /* amber-300 */
+.json-boolean { color: #fca5a5; } /* red-300 */
+.json-null { color: #f0abfc; }    /* fuchsia-300 */
+
+.dx-footnote {
+  margin-top: 10px;
+  color: #9ca3af;
+  font-size: 0.9rem;
 }
