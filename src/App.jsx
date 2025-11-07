@@ -9,19 +9,23 @@ import {
 } from "react-router-dom";
 import DataExplorer from "./DataExplorer";
 import Transaction from "./Transaction";
+import StreamingApp from "./StreamingApp";
 
 export default function App() {
   return (
     <BrowserRouter>
       <div className="app-shell">
         <header className="dx-header">
-          <h1 className="dx-title">Network IDP Tools</h1>
+          <h1 className="dx-title">Network Identity Provider</h1>
           <nav className="dx-nav">
             <NavLink to="/browse" className="dx-navlink">
-              Browse JSON
+              View Policy and User Data
             </NavLink>
             <NavLink to="/transaction" className="dx-navlink">
-              Transaction
+              Banking Application
+            </NavLink>
+            <NavLink to="/streaming" className="dx-navlink">
+              Streaming Application
             </NavLink>
           </nav>
         </header>
@@ -31,6 +35,7 @@ export default function App() {
             <Route path="/" element={<Navigate to="/browse" replace />} />
             <Route path="/browse" element={<DataExplorer />} />
             <Route path="/transaction" element={<Transaction />} />
+            <Route path="/streaming" element={<StreamingApp />} />
           </Routes>
         </main>
       </div>
