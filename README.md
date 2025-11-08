@@ -2,13 +2,6 @@
 
 A React-based client application for interacting with a Network Identity Provider system. This application provides a user-friendly interface to manage and explore identity policies, user data, transactions, and streaming application access.
 
-## Demo Video
-
-<video width="100%" controls>
-  <source src="N_IDPs.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
-
 ## What This App Does
 
 The Network Identity Provider Client is a comprehensive web application that enables users to:
